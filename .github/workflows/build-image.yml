@@ -34,4 +34,7 @@ jobs:
         with:
           context: ./src
           push: true
-          tags: ghcr.io/tosix336/ddd:ruoyi481-ssti
+          provenance: false
+          tags: |
+            ghcr.io/tosix336/ddd:ruoyi481-ssti
+            ghcr.io/tosix336/ddd:ruoyi481-ssti-simple
