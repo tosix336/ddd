@@ -1,0 +1,15 @@
+# 本地自测用：docker compose up -d --build
+services:
+  ruoyi:
+    build: .
+    image: ruoyi481-ssti:4.8.1
+    container_name: ruoyi481-ssti
+    ports:
+      - "18080:80"
+    environment:
+      # 本地调试 flag；线上由 GZ::CTF 注入同名环境变量
+      - GZCTF_FLAG=flag{local_test_flag}
+      # 官方默认是 true，headless 下 kaptcha 会生成失败（image == null），故默认关掉
+      - CAPTCHA_ENABLED=false
+    mem_limit: 1024m
+    restart: unless-stopped

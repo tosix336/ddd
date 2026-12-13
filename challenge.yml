@@ -1,0 +1,34 @@
+# GZ::CTF 题目元信息（参考）
+# 说明：GZ::CTF 各版本对"题目包导入"的支持不一致，最稳妥的方式是在后台按 README 第 5 节手填。
+# 本文件用于记录配置项，后台建题时照抄即可。
+
+name: "RuoYi 4.8.1 后台 SSTI"
+author: "your-name"
+category: "Web"
+description: |
+  若依（RuoYi）4.8.1 企业级后台管理系统。
+
+  管理员账号：admin / admin123
+  拿到 /flag 即为通过。
+
+  提示：缓存监控里的"缓存列表"是用 Thymeleaf 片段渲染的。
+
+# 动态容器：一队一实例，flag 由平台按模板生成后通过 GZCTF_FLAG 注入
+type: "DynamicContainer"
+value: 500
+
+# 动态 flag 模板：每队不同
+flags:
+  - "flag{[TEAM_HASH]}"
+
+container:
+  image: "ruoyi481-ssti:4.8.1"
+  exposePort: 80
+  memoryLimit: 1024   # MB
+  cpuCount: 1
+  storageLimit: 512   # MB
+  # 健康检查：RuoYi 启动完成后 /login 返回 200
+  checkUrl: "http://127.0.0.1/login"
+
+# 无附件
+provide: null
